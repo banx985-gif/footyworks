@@ -1,6 +1,6 @@
 import { ART_HAVE } from "./art_have.js";
 const ART_KINDS = [
-  [/^player_chibi_|^special_chibi_/, null, 0],
+  [/^player_chibi_|^special_chibi_|^staff_chibi_|^judge_chibi_|^mascot_chibi_|^fw_match_footballer_ref$/, null, 0],
   [/^player_portrait_/, "players", 640],
   [/^staff_portrait_/, "staff", 768],
   [/^special_portrait_/, "specials", 768],
@@ -33,6 +33,8 @@ const ART_KINDS = [
   [/^footyworks_app_icon$/, "brand", 512],
   [/^footyworks_title_logo$/, "brand", 1200],
   // draw list §5
+  [/^series_ui_menu$/, "ui", 192],
+  // the series' shared Menu icon (art/studio, 9 Dec)
   [/^ui_match_/, "ui", 400],
   // draw list §6: the match stick and buttons
   [/^crest_(shape|symbol)_/, "crests", 400],
@@ -59,11 +61,13 @@ function crestKey(clubId) {
 }
 const groundKey = (tier) => `match_oval_0${Math.max(1, Math.min(5, tier || 1))}`;
 const leagueEmblem = (tier) => `league_l${Math.max(1, Math.min(5, tier || 1))}_emblem`;
-const PHONE_OVAL = { w: 2048, h: 2880, pxPerM: 10.96, sq: 1.25 };
+const PHONE_OVAL = { cx: 0.5, cy: 0.5, rx: 0.362, ry: 0.39 };
+const LOGO_CROP = { x: 0.045, y: 0.175, w: 0.91, h: 0.65 };
 export {
   ART_KINDS,
   FACE,
   GUIDE_FACE,
+  LOGO_CROP,
   PHONE_OVAL,
   artKind,
   artSrc,

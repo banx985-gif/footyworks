@@ -15,9 +15,9 @@ function drawOvalStandIn(ctx, view, art = null) {
   const ry = FIELD.halfLength * s * SQ2;
   if (art?.key && art.assets?.has(art.key)) {
     const P = PHONE_OVAL;
-    const kx = s / P.pxPerM;
-    const ky = s * SQ2 / (P.pxPerM * P.sq);
-    art.assets.draw(ctx, art.key, c.x - P.w / 2 * kx, c.y - P.h / 2 * ky, P.w * kx, P.h * ky);
+    const w = rx / P.rx;
+    const h = ry / P.ry;
+    art.assets.draw(ctx, art.key, c.x - P.cx * w, c.y - P.cy * h, w, h);
     ctx.save();
     drawLines(ctx, view, c, rx, ry);
     ctx.restore();

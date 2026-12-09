@@ -1,5 +1,6 @@
 import { THEME, font } from "../../../../core/Theme.js";
 import { text } from "../../../../core/ui/Kit.js";
+import { LOGO_CROP } from "../../data/art.js";
 const C = THEME.color;
 const S = THEME.size;
 const OVAL_GREEN = "#2E8B3E";
@@ -18,7 +19,9 @@ function drawWordmark(ctx, cx, y, w, line = null) {
   const h = line ? 300 : 230;
   if (logoArt?.has(LOGO)) {
     const lh = h - (line ? 70 : 0);
-    logoArt.drawContained(ctx, LOGO, { x: cx - pw / 2, y: y - 30, w: pw, h: lh + 30 });
+    const ah = Math.min(lh + 60, pw * LOGO_CROP.h / (LOGO_CROP.w * (logoArt.aspect(LOGO) || 2)));
+    const aw = ah * (LOGO_CROP.w * (logoArt.aspect(LOGO) || 2) / LOGO_CROP.h);
+    logoArt.drawCrop(ctx, LOGO, LOGO_CROP, { x: cx - aw / 2, y: y + (line ? 182 : h - 10) - ah, w: aw, h: ah });
     if (line) text(ctx, line, cx, y + 200, { size: S.body, bold: true, color: C.text, align: "center", maxWidth: pw - 60 });
     return h;
   }

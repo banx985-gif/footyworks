@@ -172,12 +172,12 @@ const AREAS = [
       // Milestone 21
       { id: "store", label: "Footy Store", line: "Footy Tokens, new colours, Remove Ads and the Supporter Pack.", icon: "ui_footy_15" },
       // Milestone 29
-      { id: "settings", label: "Settings", line: "Sound, text size, the Menu button, hints…", icon: "ui_menu" },
+      { id: "settings", label: "Settings", line: "Sound, text size, the Menu button, hints…", icon: "series_ui_menu" },
       { id: "leave", label: "Save & Main Menu", line: "Your club is saved in its slot.", icon: null }
     ]
   }
 ];
-const MENU_ICON = "ui_menu";
+const MENU_ICON = "series_ui_menu";
 const areaById = (id) => AREAS.find((a) => a.id === id) ?? null;
 const HINTS = [
   { id: "hint-F04", open: "F04", text: "Tap the Coach Office: your team is picked there" },

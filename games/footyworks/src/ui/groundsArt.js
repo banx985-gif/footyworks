@@ -57,15 +57,38 @@ function drawLot(ctx, iso, cols = GRID.cols, assets = null) {
   ctx.restore();
 }
 const TILE_KEYS = ["grounds_tile_grass_a", "grounds_tile_grass_b", "grounds_tile_path_straight", "grounds_tile_path_cross", "grounds_edge_left", "grounds_edge_right"];
+let lotCache = null;
 function drawLotArt(ctx, iso, cols, assets) {
   if (!TILE_KEYS.map((k) => assets.has(k)).every(Boolean)) return false;
+  if (typeof document === "undefined") return paintLotArt(ctx, iso, cols, assets);
+  const x0 = iso.corner(0, GRID.rows).x - 2;
+  const y0 = iso.corner(0, 0).y - 2;
+  const w = iso.corner(cols, 0).x - x0 + 2;
+  const h = iso.corner(cols, GRID.rows).y + 40 - y0;
+  const key = `${cols}|${Math.round(x0)}|${Math.round(y0)}|${Math.round(w)}`;
+  if (lotCache?.key !== key) {
+    const k = Math.min(2, 4096 / Math.max(w, h));
+    const c = document.createElement("canvas");
+    c.width = Math.ceil(w * k);
+    c.height = Math.ceil(h * k);
+    const x = c.getContext("2d");
+    x.imageSmoothingEnabled = true;
+    x.imageSmoothingQuality = "high";
+    x.scale(k, k);
+    x.translate(-x0, -y0);
+    paintLotArt(x, iso, cols, assets);
+    lotCache = { key, c };
+  }
+  ctx.drawImage(lotCache.c, x0, y0, w, h);
+  return true;
+}
+function paintLotArt(ctx, iso, cols, assets) {
   const along = /* @__PURE__ */ new Set();
   const across = /* @__PURE__ */ new Set();
   for (const p of PATHS) {
     const w = p.w === GRID.cols ? cols : p.w;
     for (let c = p.col; c < p.col + w; c++) for (let r = p.row; r < p.row + p.h; r++) (p.h === 1 ? along : across).add(`${c},${r}`);
   }
-  const edge = 26;
   for (let r = 0; r < GRID.rows; r++) {
     for (let c = 0; c < cols; c++) {
       const [t, rt, b, l] = iso.outline(c, r, 1, 1);
@@ -83,16 +106,20 @@ function drawLotArt(ctx, iso, cols, assets) {
       } else assets.draw(ctx, r % 2 ? "grounds_tile_grass_b" : "grounds_tile_grass_a", box.x, box.y, box.w, box.h);
     }
   }
-  const face = (key, p0, p1) => {
+  const EDGE = { run: 0.846, deep: 24 };
+  const face = (key, p0, p1, flip) => {
     const img = assets.get(key);
     if (!img) return;
+    const W = img.naturalWidth, H = img.naturalHeight;
+    const d = EDGE.deep / (H * (1 - EDGE.run));
+    const lip = H * EDGE.run * (flip ? -1 : 1);
     ctx.save();
-    ctx.transform((p1.x - p0.x) / img.naturalWidth, (p1.y - p0.y) / img.naturalWidth, 0, edge / img.naturalHeight, p0.x, p0.y);
+    ctx.transform((p1.x - p0.x) / W, (p1.y - p0.y - d * lip) / W, 0, d, p0.x, p0.y - (flip ? d * H * EDGE.run : 0));
     ctx.drawImage(img, 0, 0);
     ctx.restore();
   };
   for (let c = 0; c < cols; c++) face("grounds_edge_left", iso.corner(c, GRID.rows), iso.corner(c + 1, GRID.rows));
-  for (let r = GRID.rows; r > 0; r--) face("grounds_edge_right", iso.corner(cols, r), iso.corner(cols, r - 1));
+  for (let r = GRID.rows; r > 0; r--) face("grounds_edge_right", iso.corner(cols, r), iso.corner(cols, r - 1), true);
   return true;
 }
 function stationShape(iso, s) {
