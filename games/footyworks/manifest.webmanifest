@@ -1,0 +1,31 @@
+{
+ "name": "FOOTYWORKS",
+ "short_name": "FOOTYWORKS",
+ "description": "Take a tiny country footy club from a rough local oval to a national dynasty.",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "portrait",
+ "background_color": "#2E8B3E",
+ "theme_color": "#2E8B3E",
+ "icons": [
+  {
+   "src": "assets/branding/pwa/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/branding/pwa/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/branding/pwa/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
